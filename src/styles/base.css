@@ -703,3 +703,19 @@ html {
 body {
   overscroll-behavior: none;
 }
+
+/* Preserve readable columns in the approved editorial tables. */
+.editorial-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: var(--space-8);
+}
+.editorial-table table {
+  min-width: 48rem;
+  margin-block: 0;
+}
+.editorial-table th,
+.editorial-table td {
+  overflow-wrap: normal;
+  min-width: 9rem;
+}
