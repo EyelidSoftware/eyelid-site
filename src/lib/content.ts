@@ -106,6 +106,14 @@ export const servicePages = [
 
 export const articles = [
   {
+    slug: "como-integrar-erp-outros-sistemas-sem-redigitar-dados",
+    category: "Automação",
+    title: "Como integrar o ERP a outros sistemas sem redigitar dados",
+    excerpt: "Escolha um fluxo, confira os recursos dos sistemas e defina qual sistema é a fonte oficial de cada informação. Uma matriz de campos e testes de aceite ajuda a comparar recurso pronto, conector e integração sob medida.",
+    description: "Veja como avaliar recursos prontos, conectores e APIs para integrar seu ERP, mapear campos e definir testes de aceite sem redigitar dados.",
+    editorialCta: true,
+  },
+  {
     slug: "como-usar-ia-na-empresa",
     category: "Inteligência artificial",
     title: "Como usar IA na sua empresa: 7 exemplos e por onde começar",
@@ -116,6 +124,7 @@ export const articles = [
     category: "Automação",
     title: "Como automatizar o WhatsApp da empresa e integrar com o CRM",
     excerpt: "Descubra o que automatizar no WhatsApp Business e veja um fluxo de orçamento que conecta atendimento, equipe comercial e CRM.",
+    editorialCta: true,
   },
   {
     slug: "implementacao-consultoria-ia-empresas",
@@ -163,15 +172,15 @@ export const articles = [
   {
     slug: "automatizar-processos-com-seguranca",
     category: "Automação",
-    title: "Antes de automatizar, entenda as exceções.",
-    excerpt:
-      "Um fluxo confiável precisa saber o que fazer quando o caminho esperado não acontece.",
+    title: "Como evitar duplicidades e tratar falhas em automações de processos",
+    excerpt: "Veja como identificar o mesmo lote, separar erros temporários de pendências e testar a retomada de uma automação antes de ampliar seu uso.",
+    editorialCta: true,
   },
   {
     slug: "ia-empresarial-com-contexto-e-limites",
     category: "Inteligência artificial",
-    title: "Uma IA útil começa com contexto e limites claros.",
-    excerpt:
-      "Escolher o modelo é uma parte do trabalho. Definir dados, permissões e avaliação é outra igualmente importante.",
+    title: "IA para consultar documentos internos: fontes, permissões e limites",
+    excerpt: "Veja como testar um assistente que consulta políticas e manuais internos, apresenta a fonte da resposta e respeita o acesso de cada pessoa.",
+    editorialCta: true,
   },
 ] as const;

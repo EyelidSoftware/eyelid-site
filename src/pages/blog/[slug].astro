@@ -23,7 +23,7 @@ const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: article.title,
-  description: article.excerpt,
+  description: "description" in article ? article.description : article.excerpt,
   author: {
     "@type": "Organization",
     "@id": absoluteUrl("/#organization"),
@@ -31,13 +31,22 @@ const articleSchema = {
     url: site.url,
   },
   mainEntityOfPage: absoluteUrl(path),
+  ...(article.slug === "como-automatizar-whatsapp-empresa"
+    ? {
+        citation: [
+          "https://whatsappbusiness.com/policy",
+          "https://whatsappbusiness.com/products/business-app",
+          "https://whatsappbusiness.com/products/business-platform",
+        ],
+      }
+    : {}),
   image: absoluteUrl("/og/default.png"),
 };
 ---
 
 <BaseLayout
   title={article.title}
-  description={article.excerpt}
+  description={"description" in article ? article.description : article.excerpt}
   path={path}
   type="article"
   schema={[
@@ -59,17 +68,19 @@ const articleSchema = {
     </header>
     <div class="prose reading">
       <Content />
-      <section>
-        <h2>Como podemos ajudar</h2>
-        <p>
-          {service && (
-            <a href={`/servicos/${service.slug}`}>{service.title} ↗</a>
-          )}
-        </p>
-        <a class="btn btn--primary" href="/contato">
-          Falar com a equipe ↗
-        </a>
-      </section>
+      {!("editorialCta" in article && article.editorialCta) && (
+        <section>
+          <h2>Como podemos ajudar</h2>
+          <p>
+            {service && (
+              <a href={`/servicos/${service.slug}`}>{service.title} ↗</a>
+            )}
+          </p>
+          <a class="btn btn--primary" href="/contato">
+            Falar com a equipe ↗
+          </a>
+        </section>
+      )}
     </div>
   </article>
 </BaseLayout>
