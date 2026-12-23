@@ -8,6 +8,31 @@ Descreva o começo e o fim da tarefa. Por exemplo: depois da aprovação comerci
 
 Anote também quem vai usar o resultado e qual sistema já é responsável por cada decisão. Se a dúvida ainda é escolher a rotina que vale automatizar, comece pelo guia [como descobrir o que automatizar e monitorar](https://eyelid.com.br/blog/como-descobrir-o-que-automatizar-e-monitorar). Aqui o foco é verificar a conexão de um fluxo já escolhido.
 
+<section class="erp-flow" aria-labelledby="fluxo-pedido-title">
+<h3 id="fluxo-pedido-title">Do pedido aprovado ao retorno no CRM</h3>
+<p class="erp-flow-intro">Exemplo didático, não uma integração real. O CRM cuida da aprovação comercial; o ERP mantém as referências de cliente, produto, unidade e preço autorizado, conforme as regras do exemplo abaixo.</p>
+<ol class="erp-flow-steps">
+<li><strong>Pedido aprovado no CRM</strong><span>A aprovação libera a avaliação do envio, não o faturamento.</span></li>
+<li><strong>Validação e mapeamento</strong><span>Conferir referências do ERP, campos e regras. Dados inválidos seguem para revisão, sem envio para registro definitivo.</span></li>
+<li><strong>Envio ao ERP</strong><span>Usar o vínculo estável do pedido e as operações suportadas pelo fornecedor.</span></li>
+</ol>
+<p class="erp-flow-decision"><span aria-hidden="true">↓</span> O ERP confirmou o registro e sua identificação?</p>
+<div class="erp-flow-branches">
+<div class="erp-flow-success">
+<p class="erp-flow-label"><span aria-hidden="true">↓</span> Sim, registro confirmado</p>
+<h4>Retorno ao CRM</h4>
+<p>Devolver número e estado operacional acordado. Manter separada a situação da integração: registrado não significa faturado ou pago.</p>
+</div>
+<div class="erp-flow-review">
+<p class="erp-flow-label"><span aria-hidden="true">↓</span> Falha ou resultado incerto</p>
+<h4>Revisão e conciliação</h4>
+<p>Validação rejeitada, envio recusado ou resposta ausente em qualquer etapa: registrar a pendência e avisar o responsável. Após um envio incerto, consultar o ERP pelo vínculo antes de decidir repetir.</p>
+<p><strong>Sem reenvio cego.</strong> Se já gravou, conciliar o retorno. Se não gravou, corrigir a causa e só então autorizar nova tentativa controlada. Se não for possível confirmar, manter em revisão.</p>
+</div>
+</div>
+<p class="erp-flow-note">O fluxo real precisa de operações disponíveis, regras aprovadas e testes de aceite. Este desenho não presume compatibilidade com um ERP específico.</p>
+</section>
+
 ## Confira o que os sistemas realmente permitem
 
 Antes de pedir uma proposta, levante com a equipe e os fornecedores:

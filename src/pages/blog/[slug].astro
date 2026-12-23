@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ErpGuidePhoto from "../../components/ErpGuidePhoto.astro";
+import ErpIntegrationCta from "../../components/ErpIntegrationCta.astro";
+import "../../styles/erp-flow.css";
 import { articles, servicePages } from "../../lib/content";
 import { site, absoluteUrl, breadcrumbSchema } from "../../lib/site";
 export function getStaticPaths() {
@@ -70,6 +72,7 @@ const articleSchema = {
     {article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados" && <ErpGuidePhoto />}
     <div class="prose reading">
       <Content />
+      {article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados" && <ErpIntegrationCta />}
       {!("editorialCta" in article && article.editorialCta) && (
         <section>
           <h2>Como podemos ajudar</h2>
