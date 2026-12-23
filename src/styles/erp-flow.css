@@ -1,0 +1,67 @@
+/* Apenas o fluxograma educativo do guia ERP; sem JavaScript ou imagens. */
+.erp-guide .erp-flow {
+  margin-block: var(--space-10);
+  padding: var(--space-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+}
+.erp-guide .erp-flow h3 { margin-top: 0; font-size: var(--text-xl); }
+.erp-guide .erp-flow h4 { font: 600 var(--text-lg)/1.4 var(--font-display); margin: var(--space-3) 0; }
+.erp-guide .erp-flow p { font-size: var(--text-sm); }
+.erp-guide .erp-flow .erp-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  list-style: none;
+  padding: 0;
+  margin-block: var(--space-6) 0;
+  counter-reset: erp-step;
+}
+.erp-guide .erp-flow-steps li {
+  position: relative;
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  counter-increment: erp-step;
+}
+.erp-guide .erp-flow-steps li::before {
+  content: "0" counter(erp-step);
+  display: block;
+  font: 500 var(--text-xs)/1.5 var(--font-mono);
+  color: var(--text-2);
+  margin-bottom: var(--space-2);
+}
+.erp-guide .erp-flow-steps li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: var(--space-6);
+  text-align: center;
+  color: var(--text-1);
+}
+.erp-guide .erp-flow-steps strong { display: block; font-size: var(--text-base); line-height: 1.4; margin-bottom: var(--space-3); }
+.erp-guide .erp-flow-steps span { display: block; font-size: var(--text-sm); color: var(--text-2); line-height: 1.7; }
+.erp-guide .erp-flow .erp-flow-decision {
+  text-align: center;
+  border-block: 1px solid var(--border-strong);
+  padding-block: var(--space-4);
+  margin-block: var(--space-6) 0;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.erp-guide .erp-flow-decision > span { display: block; font-size: var(--text-xl); }
+.erp-guide .erp-flow-branches { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--space-6); }
+.erp-guide .erp-flow-branches > div { padding: var(--space-4); border-inline-start: 2px solid var(--border-strong); margin-top: var(--space-4); }
+.erp-guide .erp-flow-review { background: var(--bg-subtle); }
+.erp-guide .erp-flow .erp-flow-label { font-weight: 600; color: var(--text-1); margin-top: 0; }
+.erp-guide .erp-flow .erp-flow-note { margin-bottom: 0; padding-top: var(--space-4); border-top: 1px solid var(--border); }
+@media (max-width: 700px) {
+  .erp-guide .erp-flow { padding: var(--space-4); }
+  .erp-guide .erp-flow .erp-flow-steps, .erp-guide .erp-flow-branches { grid-template-columns: 1fr; }
+  .erp-guide .erp-flow-steps li:not(:last-child)::after { content: "↓"; left: 50%; top: 100%; height: var(--space-6); transform: translateX(-50%); }
+  .erp-guide .erp-flow-branches { gap: 0; }
+}
