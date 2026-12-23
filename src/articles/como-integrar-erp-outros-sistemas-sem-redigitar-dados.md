@@ -102,8 +102,121 @@ Comece em ambiente de teste com exemplos sintéticos, registre divergências e s
 
 Uma integração não tem necessariamente um “desfazer” simples: pedidos gravados podem ter sido usados pela operação. O plano de interrupção deve separar parar novos envios, conferir o que já chegou e corrigir cada registro pelas regras do destino. Retornar à rotina manual exige conciliação para não repetir pedidos.
 
+## Perguntas frequentes sobre integração de ERP
+
+As respostas abaixo ajudam a preparar a decisão e a contratação. A viabilidade de cada fluxo depende dos produtos, das versões, dos planos e das operações que os fornecedores efetivamente permitem.
+
+<nav aria-label="Temas das perguntas sobre integração ERP">
+<ul>
+<li><a href="#preciso-trocar-erp">Compatibilidade e alternativas</a></li>
+<li><a href="#direcao-dos-dados">Dados e frequência de atualização</a></li>
+<li><a href="#custo-integracao">Custos e prazo</a></li>
+<li><a href="#permissoes-lgpd">Permissões e continuidade</a></li>
+<li><a href="#testes-aceite">Testes, implantação e diagnóstico</a></li>
+</ul>
+</nav>
+
+<h3 id="preciso-trocar-erp">Preciso trocar de ERP para integrar com outros sistemas?</h3>
+
+Não necessariamente. É possível manter o ERP quando ele oferece uma forma suportada de consultar ou receber os dados exigidos pelo fluxo. Ter uma API, porém, não garante que ela permita todas as operações: consultar estoque é diferente de criar um pedido ou cancelar um lançamento.
+
+Confira produto, versão, plano e documentação com o fornecedor antes de decidir pela troca. Se uma operação essencial não estiver disponível, compare contratar o recurso necessário, reduzir o escopo ou mudar o processo. Substituir o ERP é uma decisão mais ampla, que envolve migração e operação; não deve ser a consequência automática de uma dificuldade de conexão.
+
+### Como integrar um ERP que não tem API ou tem uma API restrita?
+
+Primeiro, confirme se a restrição é do produto, da versão, do plano ou da permissão concedida. Pode haver um módulo oficial, um conector homologado ou importação e exportação de arquivos estruturados. Uma API somente de leitura pode atender relatórios, mas não um fluxo que precisa gravar pedidos.
+
+Com arquivos, defina formato, campos obrigatórios, conferência, periodicidade e comprovante do que foi importado. Acesso direto ao banco ou automação por cliques não são atalhos equivalentes a uma API: precisam de autorização, avaliação de estabilidade e controles próprios. Se não existir um caminho suportado para a operação necessária, registre o impedimento em vez de prometer uma conexão universal.
+
+### Quando usar integração nativa, conector pronto ou desenvolvimento sob medida?
+
+Avalie primeiro o que já atende ao processo com suporte definido. Um recurso nativo pode ser suficiente se transferir os objetos e campos necessários, no sentido correto, e permitir acompanhar rejeições. Um conector pronto vale a comparação quando cobre os dois produtos nas versões contratadas e suas regras cabem nas configurações disponíveis.
+
+O desenvolvimento sob medida faz sentido quando há operações suportadas, mas regras, campos ou controles importantes não cabem nas opções prontas. Compare custo total, limites de uso, acesso aos registros de execução e quem mantém cada alternativa. Ter os nomes dos sistemas no catálogo do conector não comprova cobertura. O guia [quando desenvolver software sob medida](/blog/quando-desenvolver-software-sob-medida) ajuda na decisão entre aproveitar uma ferramenta e construir a parte que falta.
+
+<h3 id="direcao-dos-dados">Como definir o que vai do ERP para o CRM, o e-commerce e o financeiro?</h3>
+
+Defina a direção por informação e evento, não por um comando genérico de “sincronizar tudo”. Em um exemplo hipotético, o e-commerce envia o pedido aprovado, o ERP devolve seu número e a disponibilidade de estoque, e o financeiro informa a liquidação de uma cobrança. Esse desenho só vale se cada sistema suportar essas operações e as áreas aprovarem as regras.
+
+Especifique também o que não será transferido e diferencie estados: pedido recebido não significa faturado; cobrança criada não significa paga. Dois sentidos exigem regras para mudanças simultâneas e para impedir que uma atualização retorne como se fosse um novo evento. O escopo deve dizer quem decide cada transição, inclusive cancelamentos e estornos.
+
+### Qual sistema deve ser a fonte oficial dos dados? E os campos personalizados?
+
+Escolha a fonte oficial por campo com a área responsável. O ERP pode manter produto e unidade, enquanto o CRM mantém a oportunidade comercial; nenhum sistema precisa ser a autoridade de todas as informações. Registre a referência usada para relacionar os cadastros e como resolver diferenças antes de permitir atualizações nos dois lados.
+
+Para campos personalizados, confira se a interface de integração permite ler e gravar aquele campo, com seu tipo, tamanho, opções e obrigatoriedade. Um campo visível na tela pode não estar disponível na API ou no conector. Combine o tratamento de valores vazios, códigos antigos e campos removidos; não descarte informação nem sobrescreva um dado válido silenciosamente para fazer o envio passar.
+
+### A integração precisa funcionar em tempo real?
+
+Não em todos os fluxos. A frequência deve acompanhar a decisão que depende do dado: uma consulta de estoque para venda pode exigir atualização mais rápida que um relatório gerencial diário. Defina quanto atraso a operação aceita e como o usuário identifica a última atualização e uma fila pendente.
+
+Eventos e webhooks podem reduzir a espera quando estão disponíveis, mas não eliminam indisponibilidade ou necessidade de conferência. Consultas periódicas e lotes também podem funcionar, respeitando limites de chamadas, volume e horários. Peça que a proposta descreva a frequência esperada e o comportamento em atraso, sem chamar qualquer processamento automático de “tempo real”.
+
+<h3 id="custo-integracao">Quanto custa integrar um ERP e quais despesas continuam depois?</h3>
+
+Não há um preço único sem conhecer o fluxo e os recursos dos fornecedores. O investimento inicial pode incluir diagnóstico, mapeamento e limpeza de dados, configuração ou desenvolvimento, testes, implantação e orientação da equipe. Quantidade de sistemas, operações, regras, campos próprios e tratamento de exceções altera o esforço; o número de campos sozinho não define o orçamento.
+
+Separe as despesas recorrentes: plano ou módulo de API, licença do conector, cobrança por uso, infraestrutura, monitoramento, suporte e manutenção, quando aplicáveis. Peça o que está incluído, quais franquias existem e o que acontece quando o volume cresce. O guia [quanto custa desenvolver software sob medida](/blog/quanto-custa-desenvolver-software-sob-medida) detalha fatores para comparar propostas, sem substituir uma estimativa da integração específica.
+
+### O que influencia o prazo de uma integração ERP?
+
+O prazo depende tanto da implementação quanto das liberações necessárias. Documentação incompleta, acesso de teste pendente, cadastros inconsistentes, regras sem responsável e operações não disponíveis podem impedir o avanço mesmo quando o desenvolvimento está preparado.
+
+Para obter uma estimativa útil, peça etapas, entregas verificáveis e dependências de cada parte: fornecedor, equipe interna e implementador. Combine quem aprova os cenários e quando o teste pode ocorrer. Um piloto com um fluxo delimitado ajuda a reduzir incertezas, mas não comprova que todos os outros fluxos terão o mesmo esforço ou prazo.
+
+<h3 id="permissoes-lgpd">Como cuidar das permissões e dos dados pessoais na integração?</h3>
+
+Use acessos técnicos próprios, limitados aos dados, às unidades e às ações necessárias; não compartilhe a conta pessoal de um administrador. Defina quem concede, revoga e renova esses acessos, como guardar os segredos e como separar testes de produção. Alertas e registros de execução não devem copiar bases ou dados pessoais sem necessidade.
+
+Quando houver dados pessoais, identifique finalidade, dados indispensáveis, destinatários, retenção e responsabilidades, com as áreas responsáveis por privacidade e segurança. Prefira exemplos sintéticos nos testes e controle o acesso às evidências. Essas medidas técnicas ajudam a organizar o tratamento, mas não garantem, por si só, conformidade com a LGPD; a avaliação jurídica e organizacional depende do contexto.
+
+### Como evitar pedidos ou cadastros duplicados se houver falha no envio?
+
+Use uma referência estável para relacionar o registro de origem ao destino e um controle que reconheça tentativas repetidas. Antes de criar cadastros, defina como localizar os existentes; nomes parecidos não são uma identificação confiável. A regra precisa ser compatível com o que o sistema de destino oferece e testada com reenvios.
+
+Se a conexão cair depois do envio, a gravação pode ter ocorrido mesmo sem resposta. Marque o caso como pendente de confirmação e consulte o destino antes de reenviar; se não for possível confirmar com segurança, encaminhe para revisão. O guia [como evitar duplicidades e tratar falhas em automações](/blog/automatizar-processos-com-seguranca) aprofunda confirmação, repetição e conciliação de lotes.
+
+### O que acontece quando um dos sistemas fica fora do ar?
+
+O fluxo precisa mostrar o que ficou pendente, avisar o responsável e distinguir falha temporária de rejeição por regra de negócio. Uma indisponibilidade pode permitir nova tentativa controlada; um pedido com cadastro inválido exige correção, não repetição ilimitada. Defina limites de tentativas e como a equipe acompanha o acúmulo sem expor dados desnecessários.
+
+Na volta do serviço, confira o que já chegou ao destino e retome os pendentes pelo vínculo de cada registro. Se a operação precisou trabalhar manualmente durante a interrupção, concilie esses lançamentos antes de liberar a fila. Pausar a integração não apaga transações nem desfaz automaticamente pedidos já usados pela operação.
+
+### Quem mantém a integração quando o ERP muda de versão?
+
+A responsabilidade deve estar explícita na contratação. O fornecedor do ERP mantém sua interface; o responsável pelo conector ou pelo código mantém a adaptação correspondente, conforme o escopo acordado. A empresa também precisa indicar quem acompanha avisos e autoriza alterações no fluxo.
+
+Peça documentação dos mapeamentos, controle de versões, acesso aos registros necessários e um procedimento para testar mudanças antes de produção. Combine como tratar expiração de credenciais, descontinuação de API, inclusão de campos e mudanças comerciais. Suporte a incidentes, manutenção de compatibilidade e novos recursos são trabalhos distintos; não presuma que todos estejam incluídos na entrega inicial.
+
+<h3 id="testes-aceite">Quais testes fazer antes de aprovar a integração?</h3>
+
+Teste o caminho normal e as exceções que podem comprometer a operação: registro repetido, referência ausente, valor divergente, permissão insuficiente, cancelamento e interrupção depois do envio. Confira nos dois sistemas os campos, a identificação e o estado final; uma resposta técnica de sucesso não basta para provar que a regra comercial foi atendida.
+
+Inclua o volume e a frequência previstos, a visibilidade de erros e a pausa e retomada. Defina evidências e aprovadores de negócio e técnicos antes de começar. Use homologação e dados sintéticos sempre que possível. Sem ambiente de teste, o procedimento precisa ser acordado, limitado e autorizado antes de qualquer gravação real, sem transformar produção em laboratório improvisado.
+
+### É possível implantar aos poucos sem parar a operação?
+
+Uma implantação gradual pode reduzir o risco quando o processo e os sistemas permitem delimitar um grupo de registros ou um fluxo. Comece pelo recorte validado, acompanhe os resultados e amplie após o aceite. Defina o momento em que a integração assume o trabalho para evitar que pessoas e automação lancem o mesmo pedido em paralelo.
+
+A implantação não garante ausência de parada: algumas mudanças exigem janela acordada com os fornecedores. Documente como suspender novos envios, conferir o que já foi gravado e voltar à rotina alternativa sem duplicar registros. Corrigir dados no destino pode exigir aprovação específica; desligar o conector não é um plano completo de reversão.
+
+### Integrar os sistemas também corrige cadastros antigos e importa o histórico?
+
+Não automaticamente. A troca de dados pode revelar inconsistências, mas unificar códigos, corrigir unidades, remover duplicidades e decidir quais registros antigos são válidos exige regras e responsáveis. Faça uma amostra dos cadastros antes de estimar a integração e separe a preparação dos dados da rotina de envio.
+
+A carga histórica também precisa de escopo próprio: período, campos disponíveis, vínculo com registros existentes, ordem de importação e conciliação. Defina o ponto de corte entre histórico e novos eventos para não enviar o mesmo registro pelas duas rotinas. Não presuma que uma API que aceita pedidos novos permite recriar todos os estados antigos.
+
+### O que enviar para pedir um diagnóstico de integração ERP?
+
+Envie os nomes dos produtos, versões e planos, o fluxo que quer conectar e o problema atual. Inclua direção dos dados, campos essenciais, volume aproximado, frequência necessária, exemplos fictícios de sucesso e erro, documentação disponível e os responsáveis pelas regras e liberações. Diga também o que já tentou e quais restrições o fornecedor informou.
+
+Não envie senhas, chaves de API, cópias de bases ou dados pessoais no primeiro contato. A análise deve esclarecer operações suportadas, dependências, alternativas e uma primeira entrega com aceite, antes de prometer a integração completa. A página de [automação de processos e integração de sistemas](/servicos/automacao-e-integracoes) explica o serviço relacionado a esse diagnóstico.
+
 ## O que levar para conversar sobre a integração
 
 Reúna os sistemas e versões, o fluxo escolhido, a matriz de campos, a frequência necessária, um caso normal e um caso de erro. Informe quem aprova as regras e quais liberações dependem dos fornecedores. Isso permite discutir viabilidade antes de assumir uma conexão com qualquer ERP.
 
 Na [automação de processos e integração de sistemas](https://eyelid.com.br/servicos/automacao-e-integracoes), esse recorte ajuda a comparar alternativas e delimitar uma primeira entrega. [Converse com a equipe sobre um fluxo entre seus sistemas](https://eyelid.com.br/contato), sem enviar credenciais ou bases reais no primeiro contato.
+
+
+Foto ilustrativa: [Felicity Tai / Pexels](https://www.pexels.com/photo/a-table-with-laptop-and-documents-7964540/), sob a [licença Pexels](https://www.pexels.com/license/). Não retrata equipe, cliente ou sistema da empresa.
