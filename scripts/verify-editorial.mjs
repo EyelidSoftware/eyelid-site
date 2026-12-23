@@ -21,7 +21,7 @@ for (const [path, title, phrases] of cases) {
   if (path.startsWith("blog/")) assert.equal((html.match(/>Como podemos ajudar</g) || []).length, path.includes("como-integrar-") ? 0 : 1, `${path}: duplicate CTA`);
 }
 const guide = readFileSync(`dist/${cases[4][0]}.html`, "utf8");
-assert.equal((guide.match(/<table>/g) || []).length, 3);
+assert.equal((guide.match(/<table(?:\s[^>]*)?>/g) || []).length, 3);
 assert.equal((guide.match(/class="editorial-table"/g) || []).length, 3);
 assert.equal((guide.match(/tabindex="0"/g) || []).length, 3);
 const blog = readFileSync("dist/blog.html", "utf8");

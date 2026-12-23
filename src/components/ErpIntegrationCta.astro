@@ -11,8 +11,8 @@ import { site } from "../lib/site";
     <p>Conte quais sistemas usa e qual informação precisa passar de um para o outro. Se souber, inclua versões, planos e frequência desejada. Você não precisa chegar com a matriz pronta: podemos construí-la juntos.</p>
     <p>A partir desse contexto, conversamos sobre o fluxo e as dependências para definir o diagnóstico e uma primeira entrega verificável.</p>
   </div>
-  <a class="btn btn--primary" href="/contato">Conversar sobre minha integração <span aria-hidden="true">↗</span></a>
-  <p class="erp-contact-note">O botão abre nossa página de contato por e-mail. Não envie senhas, chaves de API, bases reais ou dados pessoais no primeiro contato.</p>
+  <a class="btn btn--primary" href={`mailto:${site.email}?subject=Vamos%20conversar%20sobre%20um%20projeto`}>Conversar por e-mail <span aria-hidden="true">↗</span></a>
+  <p class="erp-contact-note">O botão abre seu aplicativo de e-mail para compor uma mensagem. Ou copie o endereço: <span>{site.email}</span>. Não envie senhas, chaves de API, bases reais ou dados pessoais no primeiro contato.</p>
 </section>
 <style>
   .erp-contact {

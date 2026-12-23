@@ -1,0 +1,11 @@
+---
+import { site } from '../lib/site';
+const { position = 'early' } = Astro.props;
+const href = `mailto:${site.email}?subject=Vamos%20conversar%20sobre%20um%20projeto`;
+---
+<aside class:list={['erp-email', `erp-email--${position}`]} aria-label="Converse sobre sua integração">
+  <p><strong>{position === 'early' ? 'Já tem um fluxo em mente?' : 'Vamos tirar esse fluxo do papel?'}</strong> Conte quais sistemas usa e o que hoje precisa digitar duas vezes.</p>
+  <a class="btn btn--primary" href={href}>Conversar por e-mail <span aria-hidden="true">↗</span></a>
+  <p class="erp-email-fallback">Ou copie o endereço: <span>{site.email}</span></p>
+  <p class="erp-email-note">Abre seu aplicativo de e-mail. Não envie senhas ou bases reais.</p>
+</aside>

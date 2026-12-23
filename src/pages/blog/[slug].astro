@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ErpGuidePhoto from "../../components/ErpGuidePhoto.astro";
-import ErpIntegrationCta from "../../components/ErpIntegrationCta.astro";
+import ErpEmailCta from "../../components/ErpEmailCta.astro";
+import ErpGuideReading from "../../components/ErpGuideReading.astro";
 import "../../styles/erp-flow.css";
+import "../../styles/erp-reading.css";
 import { articles, servicePages } from "../../lib/content";
 import { site, absoluteUrl, breadcrumbSchema } from "../../lib/site";
 export function getStaticPaths() {
@@ -16,6 +18,8 @@ export function getStaticPaths() {
 }
 const { article, entry } = Astro.props;
 const { Content } = entry;
+const isErp = article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados";
+const erpHtml = isErp ? await entry.compiledContent() : '';
 const service = servicePages.find(
   (item) =>
     item.guide === article.slug ||
@@ -60,19 +64,21 @@ const articleSchema = {
     ),
   ]}
 >
-  <article class:list={["container", { "erp-guide": article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados" }]}>
+  <article id={isErp ? 'inicio-guia' : undefined} class:list={["container", { "erp-guide": isErp }]}>
+    <div class:list={[{ 'erp-opening': isErp }]}>
     <header class="page-heading prose">
       <a class="eyebrow" href="/blog">
         ← Artigos / {article.category}
       </a>
       <h1>{article.title}</h1>
       <p class="lead">{article.excerpt}</p>
+      {isErp && <ErpEmailCta />}
       <p class="eyebrow">Por {site.publicName} · Leitura prática</p>
     </header>
-    {article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados" && <ErpGuidePhoto />}
-    <div class="prose reading">
+    {isErp && <ErpGuidePhoto />}
+    </div>
+    {isErp ? <ErpGuideReading html={erpHtml} /> : <div class="prose reading">
       <Content />
-      {article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados" && <ErpIntegrationCta />}
       {!("editorialCta" in article && article.editorialCta) && (
         <section>
           <h2>Como podemos ajudar</h2>
@@ -86,6 +92,6 @@ const articleSchema = {
           </a>
         </section>
       )}
-    </div>
+    </div>}
   </article>
 </BaseLayout>

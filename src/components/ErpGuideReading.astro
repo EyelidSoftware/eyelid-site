@@ -1,0 +1,56 @@
+---
+import { presentErpGuide } from '../lib/erp-presentation';
+import { site } from '../lib/site';
+import ErpEmailCta from './ErpEmailCta.astro';
+import ErpIntegrationCta from './ErpIntegrationCta.astro';
+const { html } = Astro.props;
+const { intro, sections } = presentErpGuide(html);
+const emailHref = `mailto:${site.email}?subject=Vamos%20conversar%20sobre%20um%20projeto`;
+const shortTitles = ['Escolher o fluxo', 'Conferir os sistemas', 'Comparar alternativas', 'Mapear os campos', 'Tratar exceções', 'Definir o aceite', 'Preparar a entrega', 'Perguntas frequentes', 'Preparar a conversa'];
+---
+<div class="erp-reading-layout">
+  <aside class="erp-index">
+    <nav aria-label="Sumário do guia ERP">
+      <h2>Neste guia</h2>
+      <ol>{sections.map((section, i) => <li><a href={`#${section.id}`}>{shortTitles[i]}</a></li>)}</ol>
+      <a class="erp-index-top" href="#inicio-guia">Voltar ao início</a>
+    </nav>
+  </aside>
+  <div class="prose reading erp-reading">
+    <div class="erp-introduction" set:html={intro} />
+    <nav class="erp-overview" aria-label="Visão geral do processo">
+      <a href={`#${sections[0].id}`}><strong>Delimitar</strong><span>Um fluxo, início e fim.</span></a>
+      <a href={`#${sections[3].id}`}><strong>Mapear</strong><span>Campos, regras e responsáveis.</span></a>
+      <a href={`#${sections[5].id}`}><strong>Conferir</strong><span>Testes antes de ampliar.</span></a>
+    </nav>
+    {sections.map(section => <>
+      <section class:list={['erp-chapter', { 'erp-chapter--faq': section.index === 7 }]} aria-labelledby={section.id}>
+        <h2 id={section.id}>{section.title}</h2>
+        {section.index === 3 && <figure class="erp-operation-photo" data-added="photo">
+          <img src="/blog/erp-operacao-1400.webp" srcset="/blog/erp-operacao-700.webp 700w, /blog/erp-operacao-1400.webp 1400w" sizes="(max-width: 700px) calc(100vw - 40px), 820px" width="1400" height="933" loading="lazy" decoding="async" alt="Foto ilustrativa: profissional confere produtos de um armazém com leitor e tablet; não é um projeto ou cliente da empresa." />
+        </figure>}
+        <div class="erp-approved" set:html={section.body.replaceAll(`${site.url}/contato`, emailHref)} />
+      </section>
+      {section.index === 3 && <>
+        <section class="erp-experience" aria-labelledby="experiencia-integracoes" data-added="experience">
+          <div>
+            <h2 id="experiencia-integracoes">Experiência em conectar a operação</h2>
+            <p>A experiência da equipe inclui aplicações de gestão, automações e integração entre sistemas, tanto em trabalhos pela {site.publicName} quanto em projetos de terceiros.</p>
+            <dl>
+              <dt>Informações espalhadas</dt><dd>Aplicações de gestão para organizar dados e etapas da operação em software.</dd>
+              <dt>Tarefas manuais entre ferramentas</dt><dd>Automações e integrações para transferir informações e encadear tarefas entre sistemas.</dd>
+            </dl>
+            <p>São tipos de trabalho já desenvolvidos pela equipe, apresentados sem identificar clientes ou sistemas. A viabilidade da sua integração depende de diagnóstico.</p>
+          </div>
+          <figure>
+            <img src="/solucoes/eyelid-central-integracoes-dados.webp" width="800" height="550" loading="lazy" decoding="async" alt="Ilustração conceitual do repertório público: interface de mapeamento de campos, prévia de registros e validações com dados fictícios. Não é tela de cliente." />
+            <figcaption>Ilustração conceitual, com dados fictícios. <a href="/solucoes/central-integracoes-dados">Conheça o repertório de integrações</a>.</figcaption>
+          </figure>
+        </section>
+        <ErpEmailCta position="middle" />
+      </>}
+    </>)}
+    <ErpIntegrationCta />
+    <p class="erp-photo-credit" data-added="credit">Foto de operação: <a href="https://www.pexels.com/photo/photo-of-a-man-scanning-products-in-a-warehouse-4483942/">Tiger Lily / Pexels</a>, sob a <a href="https://www.pexels.com/license/">licença Pexels</a>. Imagem ilustrativa; não retrata equipe, cliente ou projeto da empresa.</p>
+  </div>
+</div>
