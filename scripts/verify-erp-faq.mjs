@@ -22,13 +22,14 @@ assert.equal(new Set(questions).size,16);
 const html=readFileSync(`dist/blog/${slug}.html`,'utf8');
 const faqHtml=html.slice(html.indexOf('<h2 id="perguntas-frequentes-sobre-integração-de-erp"'),html.indexOf('<h2 id="o-que-levar-para-conversar-sobre-a-integração"'));
 assert.equal((faqHtml.match(/<h3[ >]/g)||[]).length,16);
-assert(html.includes('class="erp-contact"') && html.includes('Conversar sobre minha integração'));
+assert(html.includes('class="erp-contact"') && html.includes('Conversar por e-mail'));
 assert(html.includes('Sem reenvio cego.') && html.includes('Revisão e conciliação'));
-assert.equal((html.match(/<table>/g)||[]).length,3);
+assert.equal((html.match(/<table(?:\s[^>]*)?>/g)||[]).length,3);
 assert.equal((html.match(/class="editorial-table"/g)||[]).length,3);
 assert.equal((html.match(/tabindex="0"/g)||[]).length,3);
 assert(!html.includes('FAQPage'),'no additional structured-data promise');
-assert(!html.includes('<details'),'answers must be open HTML');
+assert.equal((html.match(/<details class="erp-question"/g)||[]).length,16,'native FAQ disclosures');
+assert.equal((html.match(/<summary>/g)||[]).length,16,'all answers have keyboard-operable native summaries');
 for(const q of questions) assert(html.includes(q),`question in HTML: ${q}`);
 for(const anchor of ['preciso-trocar-erp','direcao-dos-dados','custo-integracao','permissoes-lgpd','testes-aceite']) {
  assert(html.includes(`id="${anchor}"`) && html.includes(`href="#${anchor}"`));
@@ -47,6 +48,7 @@ if(process.env.BASELINE_DIST) {
  for(const tag of ['title','h1']) assert.equal(html.match(new RegExp(`<${tag}[^>]*>[\\s\\S]*?</${tag}>`))?.[0],before.match(new RegExp(`<${tag}[^>]*>[\\s\\S]*?</${tag}>`))?.[0],tag);
  const metadata=s=>[...s.matchAll(/<(?:meta|link)[^>]*(?:name="(?:description|robots)"|property="og:[^"]+"|rel="canonical")[^>]*>/g)].map(m=>m[0]);
  assert.deepEqual(metadata(html),metadata(before),'metadata preserved');
- assert.deepEqual([...html.matchAll(/<table>[\s\S]*?<\/table>/g)].map(m=>m[0]),[...before.matchAll(/<table>[\s\S]*?<\/table>/g)].map(m=>m[0]),'three tables unchanged');
+ const cells=s=>[...s.replace(/<span class="erp-cell-label"[^>]*>[\s\S]*?<\/span>/g,'').matchAll(/<t[hd](?:\s[^>]*)?>([\s\S]*?)<\/t[hd]>/g)].map(m=>m[1].replace(/\s+/g,' ').trim());
+ assert.deepEqual(cells(html),cells(before),'all original table headers and cells unchanged; only semantic markup and repeated mobile labels added');
 }
 console.log(JSON.stringify({result:'PASS',questions:questions.length,originalMarkdown:'preserved exactly',tables:3,themeAnchors:5,internalLinkOccurrences:internal.length,metadata:process.env.BASELINE_DIST?'unchanged':'run with BASELINE_DIST for comparison',structuredFaq:false},null,2));

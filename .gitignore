@@ -1,5 +1,7 @@
 # build output
 dist/
+# local visual QA (browser profiles and generated reports)
+.taste-skill/
 # generated types
 .astro/
 
