@@ -123,7 +123,8 @@ export const articles = [
     slug: "como-automatizar-whatsapp-empresa",
     category: "Automação",
     title: "Como automatizar o WhatsApp da empresa e integrar com o CRM",
-    excerpt: "Descubra o que automatizar no WhatsApp Business e veja um fluxo de orçamento que conecta atendimento, equipe comercial e CRM.",
+    excerpt: "Escolha o fluxo, mapeie os campos do CRM e defina a passagem para a equipe. Veja regras de mensagens, recuperação de falhas e critérios de aceite.",
+    description: "Como integrar WhatsApp e CRM: aplicativo ou Plataforma, mapeamento de campos, consentimento, janela de atendimento e testes de um fluxo de orçamento.",
     editorialCta: true,
   },
   {
@@ -180,7 +181,8 @@ export const articles = [
     slug: "ia-empresarial-com-contexto-e-limites",
     category: "Inteligência artificial",
     title: "IA para consultar documentos internos: fontes, permissões e limites",
-    excerpt: "Veja como testar um assistente que consulta políticas e manuais internos, apresenta a fonte da resposta e respeita o acesso de cada pessoa.",
+    excerpt: "Prepare um assistente para consultar políticas e manuais com fontes válidas, controle de acesso e avaliação. Saiba o que fazer quando a base não sustenta uma resposta.",
+    description: "Como avaliar IA para documentos internos: fontes vigentes, RAG, permissões, respostas sem cobertura e critérios de aceite para uma consulta confiável.",
     editorialCta: true,
   },
 ] as const;
