@@ -1,0 +1,35 @@
+---
+import { site } from '../lib/site';
+import { compiledContent } from '../articles/erp-escopo.md';
+import { guideSections } from '../lib/editorial-guides';
+import GuideContact from './GuideContact.astro';
+import '../styles/editorial-guides.css';
+const { screen } = Astro.props;
+const { sections } = guideSections(await compiledContent());
+const contact = { label:'Converse sobre seu ERP', preparation:'Conte qual rotina precisa melhorar, quais sistemas utiliza e quem participa da primeira entrega.' };
+---
+<div class="container erp-offer">
+  <div class="offer-opening">
+    <header>
+      <nav class="screen-breadcrumb" aria-label="Caminho da página"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/solucoes">Experiência</a></nav>
+      <p class="eyebrow">Software sob medida para a operação</p>
+      <h1>{screen.title}</h1>
+      <p class="lead">Conecte solicitações, aprovações, compras e informações financeiras em um sistema desenhado para as regras da sua empresa. Comece por um fluxo completo e verificável.</p>
+      <GuideContact {...contact} />
+    </header>
+    <figure class="offer-visual">
+      <a href="/solucoes/eyelid-erp-personalizado.png" aria-label="Abrir imagem conceitual do ERP em alta resolução"><img src="/solucoes/eyelid-erp-personalizado.png" width="1600" height="1100" alt={screen.imageAlt + ' Ilustração conceitual com dados fictícios, não é um ERP de cliente.'} fetchpriority="high" decoding="async" /></a>
+      <figcaption>Repertório de {site.publicName}, com dados fictícios. Os módulos e as integrações do projeto são definidos no escopo. <a href="/solucoes/eyelid-erp-personalizado.png" download>Baixar imagem conceitual ↓</a></figcaption>
+    </figure>
+  </div>
+  {sections.map(s=><section class="offer-chapter" aria-labelledby={s.id}>
+    <h2 id={s.id} set:html={s.title} />
+    <div class="offer-body prose" set:html={s.body} />
+  </section>)}
+  <section class="offer-close" aria-labelledby="conversar-erp">
+    <h2 id="conversar-erp">Vamos definir o primeiro fluxo?</h2>
+    <p>Traga a rotina que sua equipe precisa melhorar. Vamos avaliar o caminho para o projeto.</p>
+    <GuideContact {...contact} />
+    <a class="text-link" href="/solucoes/customizacao-erp">Veja também a customização de ERP ↗</a>
+  </section>
+</div>

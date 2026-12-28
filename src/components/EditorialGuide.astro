@@ -1,0 +1,49 @@
+---
+import { site } from '../lib/site';
+import { editorialGuides, guideSections } from '../lib/editorial-guides';
+import GuideContact from './GuideContact.astro';
+import '../styles/editorial-guides.css';
+const { article, html } = Astro.props;
+const guide = editorialGuides[article.slug as keyof typeof editorialGuides];
+const { intro, sections } = guideSections(html);
+---
+<article class="container editorial-guide" id="inicio-guia">
+  <div class="guide-opening">
+    <header>
+      <a class="eyebrow" href="/blog">← Artigos / {article.category}</a>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.excerpt}</p>
+      <GuideContact label={guide.contact} preparation={guide.preparation} />
+      <p class="guide-byline">Por {site.publicName} · Guia prático</p>
+    </header>
+    <figure class="guide-visual">
+      <a href={guide.imageLink} aria-label={guide.imageLabel}>
+        <img src={guide.image} alt={guide.alt} width="800" height="550" fetchpriority="high" decoding="async" />
+      </a>
+      <figcaption>Repertório ilustrativo, com dados fictícios. <a href={guide.imageLink}>{guide.imageLabel} ↗</a></figcaption>
+    </figure>
+  </div>
+  <div class="guide-layout">
+    <aside class="guide-index">
+      <nav aria-label="Sumário do guia">
+        <h2>Neste guia</h2>
+        <ol>{sections.map(s=><li><a href={`#${s.id}`} set:html={s.title} /></li>)}</ol>
+        <a class="guide-back" href="#inicio-guia">Voltar ao início ↑</a>
+      </nav>
+    </aside>
+    <div class="guide-body prose">
+      <details class="guide-mobile-index">
+        <summary>Neste guia</summary>
+        <nav aria-label="Sumário do guia no celular"><ol>{sections.map(s=><li><a href={`#${s.id}`} set:html={s.title} /></li>)}</ol></nav>
+      </details>
+      <div class="guide-intro" set:html={intro} />
+      {sections.map(s=><section class="guide-chapter" aria-labelledby={s.id}>
+        <h2 id={s.id} set:html={s.title} />
+        <div set:html={s.body} />
+      </section>)}
+      <section class="guide-close" aria-label="Contato sobre o projeto">
+        <GuideContact label={guide.contact} preparation={guide.preparation} />
+      </section>
+    </div>
+  </div>
+</article>

@@ -1,4 +1,6 @@
 ---
+import EditorialGuide from "../../components/EditorialGuide.astro";
+import { editorialGuides } from "../../lib/editorial-guides";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ErpGuidePhoto from "../../components/ErpGuidePhoto.astro";
 import ErpEmailCta from "../../components/ErpEmailCta.astro";
@@ -19,6 +21,8 @@ export function getStaticPaths() {
 const { article, entry } = Astro.props;
 const { Content } = entry;
 const isErp = article.slug === "como-integrar-erp-outros-sistemas-sem-redigitar-dados";
+const isEditorial = Object.hasOwn(editorialGuides, article.slug);
+const editorialHtml = isEditorial ? await entry.compiledContent() : '';
 const erpHtml = isErp ? await entry.compiledContent() : '';
 const service = servicePages.find(
   (item) =>
@@ -64,7 +68,7 @@ const articleSchema = {
     ),
   ]}
 >
-  <article id={isErp ? 'inicio-guia' : undefined} class:list={["container", { "erp-guide": isErp }]}>
+  {isEditorial ? <EditorialGuide article={article} html={editorialHtml} /> : <article id={isErp ? 'inicio-guia' : undefined} class:list={["container", { "erp-guide": isErp }]}>
     <div class:list={[{ 'erp-opening': isErp }]}>
     <header class="page-heading prose">
       <a class="eyebrow" href="/blog">
@@ -93,5 +97,5 @@ const articleSchema = {
         </section>
       )}
     </div>}
-  </article>
+  </article>}
 </BaseLayout>

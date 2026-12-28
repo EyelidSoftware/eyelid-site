@@ -1,5 +1,5 @@
 ---
-import { Content as ErpScope } from "../../articles/erp-escopo.md";
+import ErpOffer from "../../components/ErpOffer.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { screens, screenImage, screenSchema } from "../../lib/screens";
 import { site, breadcrumbSchema } from "../../lib/site";
@@ -32,6 +32,7 @@ const schema = [
   imageAlt={screen.imageAlt}
   schema={schema}
 >
+  {screen.slug === "erp-personalizado" ? <ErpOffer screen={screen} /> : <>
   <section class="container screen-intro screen-detail-intro">
     <nav class="screen-breadcrumb" aria-label="Caminho da página">
       <a href="/">Início</a>
@@ -102,13 +103,6 @@ const schema = [
       </a>
     </div>
   </section>
-  {screen.slug === "erp-personalizado" && (
-    <section class="container">
-      <div class="prose reading">
-        <ErpScope />
-      </div>
-    </section>
-  )}
   <section class="container screen-related">
     <div class="screen-group-title">
       <h2>Mais da nossa atuação.</h2>
@@ -161,4 +155,5 @@ const schema = [
       Conheça também: {next.title} →
     </a>
   </section>
+  </>}
 </BaseLayout>

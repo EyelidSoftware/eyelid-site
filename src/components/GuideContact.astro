@@ -1,0 +1,11 @@
+---
+import { site } from '../lib/site';
+interface Props { label: string; preparation: string; }
+const { label, preparation } = Astro.props;
+const href = `mailto:${site.email}?subject=Vamos%20conversar%20sobre%20um%20projeto`;
+---
+<div class="guide-contact">
+  <p>{preparation}</p>
+  <a class="btn btn--primary" href={href}>{label} <span aria-hidden="true">↗</span></a>
+  <p class="guide-contact-address">Ou copie o endereço: <span>{site.email}</span></p>
+</div>
