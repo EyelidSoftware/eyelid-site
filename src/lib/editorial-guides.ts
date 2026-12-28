@@ -34,7 +34,18 @@ export function guideSections(html: string) {
     sections: headings.map((heading, i) => ({
       id: heading[1], title: heading[2],
       body: html.slice(heading.index! + heading[0].length, headings[i+1]?.index ?? html.length)
-        .replace(/<th>/g, '<th scope="col">'),
+        .replace(/<table>([\s\S]*?)<\/table>/g, (_: string, table: string) => {
+          const headers = [...table.matchAll(/<th>([\s\S]*?)<\/th>/g)].map(m => m[1]);
+          const head = table.replace(/<th>/g, '<th scope="col" role="columnheader">');
+          const result = head.replace(/<tbody>([\s\S]*?)<\/tbody>/, (_: string, rows: string) => `<tbody role="rowgroup">${rows.replace(/<tr>([\s\S]*?)<\/tr>/g, (_: string, cells: string) => {
+            let col = 0;
+            return `<tr role="row">${cells.replace(/<td>([\s\S]*?)<\/td>/g, (_: string, cell: string) => {
+              const label = headers[col];
+              return col++ === 0 ? `<th scope="row" role="rowheader">${cell}</th>` : `<td role="cell"><span class="guide-cell-label" aria-hidden="true">${label}</span>${cell}</td>`;
+            })}</tr>`;
+          })}</tbody>`);
+          return `<table role="table">${result}</table>`;
+        }),
     })),
   };
 }
